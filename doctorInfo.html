@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>李明远医生 · 糖尿病健康管理</title>
+<meta name="description" content="糖尿病专科医生个人主页，提供血糖管理科普、常见问题解答与健康管理辅助。">
+<style>
+:root{
+  --deep:#050b1a;
+  --deep2:#081428;
+  --tech:#1e90ff;
+  --tech2:#0a6cff;
+  --cyan:#00d4ff;
+  --white:#f5f9ff;
+  --muted:#9fb3d1;
+  --glass:rgba(255,255,255,.06);
+  --line:rgba(120,180,255,.18);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--deep);
+  color:var(--white);
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ============ 背景层 ============ */
+.bg-layer{position:fixed;inset:0;z-index:-2;overflow:hidden;
+  background:
+    radial-gradient(1100px 700px at 12% -10%, rgba(30,144,255,.28), transparent 60%),
+    radial-gradient(900px 600px at 95% 8%, rgba(0,212,255,.18), transparent 60%),
+    radial-gradient(900px 700px at 50% 110%, rgba(10,108,255,.22), transparent 60%),
+    linear-gradient(180deg,#050b1a 0%,#07132a 50%,#050b1a 100%);
+}
+.grid-overlay{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:
+    linear-gradient(rgba(120,180,255,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120,180,255,.07) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
+  -webkit-mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
+}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);z-index:-1;pointer-events:none;opacity:.5}
+.orb1{width:420px;height:420px;background:#1e90ff;top:-120px;left:-120px;animation:float1 18s ease-in-out infinite}
+.orb2{width:360px;height:360px;background:#00d4ff;top:35%;right:-140px;animation:float2 22s ease-in-out infinite}
+.orb3{width:300px;height:300px;background:#4b6cff;bottom:-100px;left:30%;animation:float1 26s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(50px,40px)}}
+@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(-60px,50px)}}
+
+/* ============ 导航 ============ */
+header{position:fixed;top:0;left:0;right:0;z-index:100;transition:.35s}
+header.scrolled{
+  background:rgba(6,14,30,.82);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 8px 40px rgba(0,0,0,.4);
+}
+.nav{max-width:1180px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:.5px;text-decoration:none;color:var(--white)}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--tech),var(--cyan));
+  box-shadow:0 0 22px rgba(0,212,255,.55);
+  font-size:20px;
+}
+.logo span.grad{
+  background:linear-gradient(90deg,#7fc4ff,var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+nav ul{display:flex;gap:6px;list-style:none;align-items:center}
+nav a{
+  color:var(--muted);text-decoration:none;font-size:14.5px;padding:9px 14px;border-radius:10px;
+  transition:.25s;display:block;white-space:nowrap;
+}
+nav a:hover{color:var(--white);background:var(--glass)}
+.nav-cta{
+  padding:10px 20px;border-radius:12px;font-size:14px;font-weight:700;text-decoration:none;color:#031024;
+  background:linear-gradient(135deg,var(--cyan),var(--tech));
+  box-shadow:0 6px 24px rgba(0,160,255,.45);transition:.25s;white-space:nowrap;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(0,180,255,.6)}
+.burger{display:none;background:none;border:0;color:var(--white);font-size:26px;cursor:pointer;padding:4px 8px}
+
+/* ============ 通用 ============ */
+section{padding:110px 24px;position:relative}
+.wrap{max-width:1180px;margin:0 auto}
+.tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--cyan);padding:7px 16px;border-radius:100px;
+  border:1px solid rgba(0,212,255,.35);background:rgba(0,212,255,.08);
+  margin-bottom:20px;
+}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.5)}}
+h2.title{font-size:clamp(26px,4vw,40px);line-height:1.25;font-weight:800;letter-spacing:-.5px;margin-bottom:14px}
+h2.title .grad{background:linear-gradient(90deg,#8ecbff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:16px;max-width:680px;margin-bottom:52px}
+
+/* ============ Hero ============ */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:130px;padding-bottom:80px}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,60px);line-height:1.14;font-weight:900;letter-spacing:-1.5px;margin:18px 0 20px}
+.hero h1 .grad{
+  background:linear-gradient(100deg,#5aa9ff 0%,var(--cyan) 45%,#9d7bff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{color:var(--muted);font-size:17.5px;max-width:560px;margin-bottom:34px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:44px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:15px 30px;border-radius:14px;
+  font-size:15.5px;font-weight:700;text-decoration:none;transition:.28s;cursor:pointer;border:0;
+}
+.btn-primary{
+  color:#031024;background:linear-gradient(135deg,var(--cyan),var(--tech));
+  box-shadow:0 10px 34px rgba(0,160,255,.45);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(0,190,255,.62)}
+.btn-ghost{
+  color:var(--white);background:var(--glass);border:1px solid var(--line);
+  backdrop-filter:blur(10px);
+}
+.btn-ghost:hover{background:rgba(120,180,255,.14);border-color:rgba(0,212,255,.5);transform:translateY(-3px)}
+
+.hero-stats{display:flex;gap:38px;flex-wrap:wrap}
+.stat b{display:block;font-size:32px;font-weight:900;letter-spacing:-1px;
+  background:linear-gradient(90deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:13.5px;color:var(--muted);letter-spacing:.5px}
+
+/* 医生卡片 */
+.doctor-card{
+  position:relative;border-radius:26px;padding:2px;
+  background:linear-gradient(140deg,rgba(0,212,255,.6),rgba(30,144,255,.15) 45%,rgba(157,123,255,.5));
+  box-shadow:0 30px 80px rgba(0,60,160,.5);
+  animation:cardFloat 7s ease-in-out infinite;
+}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.doctor-card-inner{
+  border-radius:24px;background:linear-gradient(165deg,#0a1a34,#061024);
+  padding:38px 32px;text-align:center;position:relative;overflow:hidden;
+}
+.doctor-card-inner::before{
+  content:"";position:absolute;top:-60%;left:-30%;width:180%;height:180%;
+  background:conic-gradient(from 0deg,transparent 0deg,rgba(0,212,255,.14) 90deg,transparent 180deg);
+  animation:spin 12s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar{
+  width:118px;height:118px;border-radius:50%;margin:0 auto 20px;position:relative;z-index:2;
+  background:linear-gradient(135deg,var(--tech),var(--cyan));
+  display:grid;place-items:center;font-size:46px;font-weight:900;color:#031024;
+  box-shadow:0 0 0 8px rgba(0,212,255,.12),0 0 44px rgba(0,190,255,.55);
+}
+.doctor-card h3{font-size:23px;font-weight:800;margin-bottom:6px;position:relative;z-index:2}
+.doctor-card .role{color:var(--cyan);font-size:14px;font-weight:600;margin-bottom:22px;position:relative;z-index:2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;position:relative;z-index:2}
+.chip{
+  font-size:12.5px;padding:6px 13px;border-radius:100px;
+  background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.28);color:#9fdcff;
+}
+
+/* ============ 卡片网格 ============ */
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+
+.card{
+  position:relative;border-radius:var(--radius);padding:30px 26px;
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:.35s;overflow:hidden;
+}
+.card::after{
+  content:"";position:absolute;inset:0;border-radius:var(--radius);pointer-events:none;
+  background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(0,212,255,.16),transparent 45%);
+  opacity:0;transition:opacity .35s;
+}
+.card:hover{transform:translateY(-7px);border-color:rgba(0,212,255,.45);box-shadow:0 22px 54px rgba(0,90,220,.32)}
+.card:hover::after{opacity:1}
+.card .ico{
+  width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:25px;margin-bottom:18px;
+  background:linear-gradient(135deg,rgba(0,212,255,.22),rgba(30,144,255,.12));
+  border:1px solid rgba(0,212,255,.3);box-shadow:0 0 24px rgba(0,180,255,.24);
+}
+.card h3{font-size:18.5px;font-weight:800;margin-bottom:10px}
+.card p{color:var(--muted);font-size:14.8px}
+.card ul{list-style:none;margin-top:12px}
+.card ul li{color:var(--muted);font-size:14.4px;padding-left:20px;position:relative;margin-bottom:7px}
+.card ul li::before{content:"▸";position:absolute;left:0;color:var(--cyan);font-size:13px}
+
+/* 医生介绍 */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.about-text p{color:var(--muted);font-size:15.6px;margin-bottom:16px}
+.about-text strong{color:var(--white)}
+.timeline{position:relative;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(180deg,var(--cyan),rgba(0,212,255,.05))}
+.tl-item{position:relative;margin-bottom:26px}
+.tl-item::before{content:"";position:absolute;left:-26px;top:7px;width:12px;height:12px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 0 4px rgba(0,212,255,.16),0 0 16px var(--cyan)}
+.tl-item b{display:block;font-size:15.5px;margin-bottom:3px}
+.tl-item span{color:var(--muted);font-size:14px}
+
+/* 血糖数值表 */
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.badge{font-size:12.5px;padding:5px 12px;border-radius:100px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#a9c4e6}
+.badge.ok{border-color:rgba(46,220,150,.4);background:rgba(46,220,150,.1);color:#6ff0b6}
+.badge.warn{border-color:rgba(255,196,0,.4);background:rgba(255,196,0,.1);color:#ffd95e}
+.badge.bad{border-color:rgba(255,90,110,.4);background:rgba(255,90,110,.1);color:#ff8fa0}
+
+/* FAQ */
+.faq{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+details{
+  border-radius:16px;border:1px solid var(--line);overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  backdrop-filter:blur(10px);transition:.3s;
+}
+details[open]{border-color:rgba(0,212,255,.42);box-shadow:0 14px 40px rgba(0,90,220,.28)}
+summary{
+  cursor:pointer;padding:20px 56px 20px 24px;font-weight:700;font-size:15.8px;list-style:none;
+  position:relative;transition:.25s;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);
+  font-size:22px;font-weight:400;color:var(--cyan);transition:.3s;line-height:1;
+}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+summary:hover{color:var(--cyan)}
+.faq-body{padding:0 24px 22px;color:var(--muted);font-size:14.8px;border-top:1px solid rgba(120,180,255,.12);padding-top:18px}
+
+/* 免责声明 */
+.disclaimer{
+  border-radius:20px;padding:32px 30px;
+  background:linear-gradient(160deg,rgba(255,196,0,.09),rgba(255,90,110,.05));
+  border:1px solid rgba(255,196,0,.3);position:relative;overflow:hidden;
+}
+.disclaimer h3{display:flex;align-items:center;gap:10px;font-size:18px;margin-bottom:14px;color:#ffd95e}
+.disclaimer p{color:#c9d8ef;font-size:14.8px;margin-bottom:10px}
+.disclaimer strong{color:#ffd95e}
+
+/* 联系 */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.contact-item{
+  display:flex;gap:16px;align-items:flex-start;padding:24px;border-radius:16px;
+  background:var(--glass);border:1px solid var(--line);transition:.3s;
+}
+.contact-item:hover{transform:translateY(-5px);border-color:rgba(0,212,255,.45);background:rgba(0,212,255,.07)}
+.contact-item .ci{
+  width:44px;height:44px;flex:0 0 44px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+  background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(30,144,255,.1));border:1px solid rgba(0,212,255,.28);
+}
+.contact-item b{display:block;font-size:14.5px;margin-bottom:3px}
+.contact-item span{color:var(--muted);font-size:13.8px;word-break:break-all}
+
+/* 页脚 */
+footer{
+  padding:44px 24px 120px;border-top:1px solid var(--line);text-align:center;
+  color:var(--muted);font-size:13.8px;
+}
+footer b{color:var(--white)}
+.foot-links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.foot-links a{color:var(--muted);text-decoration:none;font-size:13.5px;transition:.25s}
+.foot-links a:hover{color:var(--cyan)}
+
+/* ============ 智能体嵌入容器 ============ */
+#agent-embed-slot{
+  position:fixed;right:24px;bottom:24px;z-index:9999;
+  display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+}
+#agent-embed-slot:empty{display:none}
+.agent-fab{
+  width:62px;height:62px;border-radius:50%;border:0;cursor:pointer;
+  background:linear-gradient(135deg,var(--cyan),var(--tech));
+  color:#031024;font-size:26px;display:grid;place-items:center;
+  box-shadow:0 12px 38px rgba(0,170,255,.6);transition:.3s;
+  animation:fabPulse 2.6s ease-in-out infinite;
+}
+@keyframes fabPulse{0%,100%{box-shadow:0 12px 38px rgba(0,170,255,.6)}50%{box-shadow:0 12px 54px rgba(0,220,255,.9)}}
+.agent-fab:hover{transform:scale(1.1) rotate(-6deg)}
+
+/* 入场动画 */
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ 响应式 ============ */
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .about-grid{grid-template-columns:1fr;gap:32px}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  nav ul{
+    position:fixed;top:74px;left:12px;right:12px;flex-direction:column;align-items:stretch;
+    background:rgba(7,16,34,.97);backdrop-filter:blur(20px);
+    border:1px solid var(--line);border-radius:18px;padding:14px;gap:4px;
+    transform:translateY(-16px);opacity:0;pointer-events:none;transition:.3s;
+    box-shadow:0 24px 60px rgba(0,0,0,.6);
+  }
+  nav ul.open{transform:none;opacity:1;pointer-events:auto}
+  nav a{padding:13px 16px;font-size:15px}
+  .burger{display:block}
+  .nav-cta{display:none}
+  section{padding:80px 20px}
+  .hero{padding-top:120px}
+  .g3,.g2,.contact-grid{grid-template-columns:1fr}
+  .hero-stats{gap:26px}
+  .stat b{font-size:26px}
+  .doctor-card{animation:none}
+  #agent-embed-slot{right:14px;bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 背景 -->
+<div class="bg-layer"></div>
+<div class="grid-overlay"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- 导航 -->
+<header id="header">
+  <div class="nav">
+    <a href="#home" class="logo">
+      <div class="logo-mark">🩺</div>
+      <div>李明远 <span class="grad">· 糖尿病健康管理</span></div>
+    </a>
+    <nav>
+      <ul id="navList">
+        <li><a href="#home">首页</a></li>
+        <li><a href="#about">医生介绍</a></li>
+        <li><a href="#sci">糖尿病科普</a></li>
+        <li><a href="#glucose">血糖管理</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系</a></li>
+        <li><a href="#disclaimer">免责声明</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="nav-cta">预约咨询</a>
+    <button class="burger" id="burger" aria-label="打开菜单">☰</button>
+  </div>
+</header>
+
+<!-- 首页 -->
+<section id="home" class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <div class="tag">Diabetes Care · 科学控糖</div>
+      <h1>把血糖管理<br>变成一件<span class="grad">看得懂、做得到</span>的事</h1>
+      <p class="lead">
+        我是李明远，内分泌科医生。这里用最直白的语言，讲清空腹血糖、餐后血糖、糖化血红蛋白到底意味着什么，
+        帮你把零散的血糖数字，整理成医生真正需要的信息。
+      </p>
+      <div class="hero-btns">
+        <a href="#glucose" class="btn btn-primary">开始了解血糖 →</a>
+        <a href="#faq" class="btn btn-ghost">常见问题速查</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>16+</b><span>年内分泌临床经验</span></div>
+        <div class="stat"><b>8000+</b><span>糖尿病随访管理案例</span></div>
+        <div class="stat"><b>7 类</b><span>常见血糖问题拆解</span></div>
+      </div>
+    </div>
+
+    <div class="doctor-card reveal">
+      <div class="doctor-card-inner">
+        <div class="avatar">李</div>
+        <h3>李明远 医生</h3>
+        <div class="role">内分泌科 · 副主任医师</div>
+        <div class="chips">
+          <span class="chip">2 型糖尿病</span>
+          <span class="chip">血糖监测</span>
+          <span class="chip">胰岛素治疗</span>
+          <span class="chip">并发症筛查</span>
+          <span class="chip">饮食运动指导</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 医生介绍 -->
+<section id="about">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="tag">About</div>
+      <h2 class="title">关于<span class="grad">李明远医生</span></h2>
+      <p class="sub">擅长把复杂的代谢指标，翻译成患者能执行的生活方案。</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          李明远，内分泌科副主任医师，长期从事<strong>糖尿病及其并发症</strong>的临床诊疗与慢病管理工作。
+          在门诊中，最常见的场景是：患者拿着一堆血糖记录，却不知道哪些数字重要、哪些可以忽略。
+        </p>
+        <p>
+          因此我建立了这个主页，希望把<strong>血糖解读的基本逻辑</strong>讲清楚：空腹血糖、餐后2小时血糖、糖化血红蛋白三者分别反映什么，
+          什么时候该复查，出现低血糖该怎么办，并发症该多久筛查一次。
+        </p>
+        <p>
+          需要特别说明：本网站内容<strong>仅用于健康科普与管理辅助</strong>，不能替代面诊、诊断和处方。
+          任何用药调整，请在医生指导下进行。
+        </p>
+        <div class="badge-row">
+          <span class="badge ok">循证医学</span>
+          <span class="badge">个体化方案</span>
+          <span class="badge">长期随访</span>
+          <span class="badge">患者教育</span>
+        </div>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <b>内分泌科临床工作</b>
+          <span>16 年以上糖尿病门诊与住院管理经验</span>
+        </div>
+        <div class="tl-item">
+          <b>糖尿病慢病管理体系搭建</b>
+          <span>建立血糖记录规范化模板与随访流程</span>
+        </div>
+        <div class="tl-item">
+          <b>患者教育与科普</b>
+          <span>长期开展糖尿病饮食、运动、低血糖识别课程</span>
+        </div>
+        <div class="tl-item">
+          <b>并发症筛查推广</b>
+          <span>推动眼底、尿微量白蛋白、足部与神经病变定期筛查</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 糖尿病科普 -->
+<section id="sci">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="tag">Knowledge</div>
+      <h2 class="title">糖尿病<span class="grad">科普要点</span></h2>
+      <p class="sub">先搞懂这几件事，血糖管理就不再是盲人摸象。</p>
+    </div>
+
+    <div class="grid g3">
+      <div class="card reveal">
+        <div class="ico">🩸</div>
+        <h3>什么是糖尿病</h3>
+        <p>糖尿病是以慢性血糖升高为特征的代谢性疾病，核心问题是胰岛素分泌不足或作用下降。</p>
+        <ul>
+          <li>常见类型：1 型、2 型、妊娠期、特殊类型</li>
+          <li>2 型最常见，与遗传、体重、生活方式相关</li>
+          <li>早期可能无明显症状，容易被忽视</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="ico">⚠️</div>
+        <h3>典型症状要警惕</h3>
+        <p>出现以下表现时，建议尽快检查血糖，而不是先自行观察。</p>
+        <ul>
+          <li>口渴、多饮、多尿</li>
+          <li>不明原因体重下降</li>
+          <li>乏力、视物模糊、伤口愈合慢</li>
+          <li>反复皮肤或泌尿系统感染</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="ico">🧪</div>
+        <h3>常用检查项目</h3>
+        <p>不同指标反映不同时间段的情况，不能只看一个数字。</p>
+        <ul>
+          <li>空腹血糖：反映基础血糖水平</li>
+          <li>餐后 2 小时血糖：反映进食后调节能力</li>
+          <li>糖化血红蛋白：反映近 2–3 个月平均血糖</li>
+          <li>尿微量白蛋白、眼底、足部检查：评估并发症</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="ico">🥗</div>
+        <h3>饮食不是“不吃主食”</h3>
+        <p>控糖饮食的重点是总量、结构与进餐顺序，而不是简单戒断某类食物。</p>
+        <ul>
+          <li>主食定量，优先粗细搭配</li>
+          <li>先吃蔬菜和蛋白质，再吃主食</li>
+          <li>水果放在两餐之间，控制份量</li>
+          <li>避免含糖饮料与高油高糖点心</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="ico">🏃</div>
+        <h3>运动要规律、可持续</h3>
+        <p>运动能提高胰岛素敏感性，但需要结合自身情况循序渐进。</p>
+        <ul>
+          <li>每周累计中等强度运动 150 分钟左右</li>
+          <li>避免空腹剧烈运动，防止低血糖</li>
+          <li>有并发症者需先评估运动风险</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="ico">💊</div>
+        <h3>用药遵医嘱，别自行调整</h3>
+        <p>降糖方案需要根据血糖、肝肾功能、体重等综合制定。</p>
+        <ul>
+          <li>不要因一次血糖正常就自行停药</li>
+          <li>不要轻信“根治糖尿病”的偏方</li>
+          <li>用药后出现心慌出汗，需警惕低血糖</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 血糖管理知识 -->
+<section id="glucose">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="tag">Glucose Management</div>
+      <h2 class="title">血糖<span class="grad">管理知识</span></h2>
+      <p class="sub">以下为常见参考范围，用于科普理解，具体目标值需由医生根据你的年龄、病程和并发症情况个体化设定。</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="card reveal">
+        <div class="ico">🌙</div>
+        <h3>空腹血糖怎么看</h3>
+        <p>空腹指至少 8 小时未进食。一般参考：正常约 3.9–6.1 mmol/L；空腹 ≥ 7.0 mmol/L 需高度警惕糖尿病，应结合复查与糖化血红蛋白判断。</p>
+        <div class="badge-row">
+          <span class="badge ok">3.9–6.1 正常</span>
+          <span class="badge warn">6.1–7.0 偏高</span>
+          <span class="badge bad">≥7.0 需就医评估</span>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="ico">🍚</div>
+        <h3>餐后 2 小时血糖</h3>
+        <p>从吃第一口饭开始计时 2 小时。一般参考：正常 &lt; 7.8 mmol/L；7.8–11.1 mmol/L 提示糖耐量异常；≥ 11.1 mmol/L 需就医评估。</p>
+        <div class="badge-row">
+          <span class="badge ok">&lt;7.8 正常</span>
+          <span class="badge warn">7.8–11.1 偏高</span>
+          <span class="badge bad">≥11.1 需就医评估</span>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="ico">📊</div>
+        <h3>糖化血红蛋白 HbA1c</h3>
+        <p>反映近 2–3 个月的平均血糖水平，不受当天饮食影响。多数成人糖尿病患者常用控制目标为 &lt; 7.0%，但老年、低血糖风险高者目标会放宽。</p>
+        <div class="badge-row">
+          <span class="badge ok">&lt;7.0% 常见目标</span>
+          <span class="badge warn">7.0–8.0% 需评估</span>
+          <span class="badge bad">&gt;8.0% 需调整方案</span>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="ico">🚨</div>
+        <h3>低血糖识别与处理</h3>
+        <p>血糖 ≤ 3.9 mmol/L 或出现心慌、出汗、手抖、饥饿感、头晕，需立即处理。意识清醒者可先补充约 15 g 快速吸收碳水，15 分钟后复测。</p>
+        <ul>
+          <li>可选用：葡萄糖片、含糖饮料 150 ml 左右</li>
+          <li>不要用巧克力、坚果类代替急救</li>
+          <li>出现意识障碍，立即呼叫急救</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="ico">📝</div>
+        <h3>血糖记录怎么记</h3>
+        <p>一份有用的血糖记录，应该包含时间、数值、与进餐的关系，以及当时的用药和活动情况。</p>
+        <ul>
+          <li>记录：日期、时间、空腹/餐后、数值、单位</li>
+          <li>标注：用药、饮食、运动、有无低血糖症状</li>
+          <li>就诊时带上连续 1–2 周的记录</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="ico">🔍</div>
+        <h3>并发症筛查节奏</h3>
+        <p>糖尿病管理不只是看血糖数字，定期筛查并发症同样重要。</p>
+        <ul>
+          <li>眼底检查：一般每年 1 次</li>
+          <li>尿微量白蛋白/肾功能：一般每年 1 次</li>
+          <li>足部与神经病变评估：每年至少 1 次</li>
+          <li>血脂、血压：每次随访监测</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 常见问题 -->
+<section id="faq">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="tag">FAQ</div>
+      <h2 class="title">常见<span class="grad">问题</span></h2>
+      <p class="sub">门诊里被问得最多的问题，先在这里找到方向。</p>
+    </div>
+
+    <div class="faq">
+      <details class="reveal">
+        <summary>空腹血糖 7.0 mmol/L 算高吗？</summary>
+        <div class="faq-body">
+          空腹血糖 ≥ 7.0 mmol/L 属于需要重视的数值，但单次结果不能直接下诊断。通常需要结合是否有典型症状、是否重复检测、餐后 2 小时血糖以及糖化血红蛋白综合判断。建议尽快到内分泌科就诊评估，不要自行用药。
+        </div>
+      </details>
+
+      <details class="reveal">
+        <summary>餐后 2 小时血糖 8.5 mmol/L 正常吗？</summary>
+        <div class="faq-body">
+          餐后 2 小时血糖 8.5 mmol/L 高于一般正常参考上限（&lt; 7.8 mmol/L），但尚未达到 11.1 mmol/L。它提示餐后血糖调节可能存在问题，需要结合空腹血糖、糖化血红蛋白和既往病史综合判断，建议复查并咨询医生。
+        </div>
+      </details>
+
+      <details class="reveal">
+        <summary>糖化血红蛋白 6.8% 说明什么？</summary>
+        <div class="faq-body">
+          糖化血红蛋白反映近 2–3 个月的平均血糖水平。6.8% 提示整体血糖控制需要关注。对已确诊糖尿病的患者，多数成人的常用目标是 &lt; 7.0%，但具体目标需根据年龄、病程、低血糖风险和并发症个体化设定。建议结合日常血糖记录一起看。
+        </div>
+      </details>
+
+      <details class="reveal">
+        <summary>出现心慌、出汗、手抖，是低血糖吗？</summary>
+        <div class="faq-body">
+          这些是低血糖的常见表现。如果条件允许，应立即测血糖；若血糖 ≤ 3.9 mmol/L，或无法测量但症状典型，意识清醒时可先补充约 15 g 快速吸收碳水（如葡萄糖片、含糖饮料），15 分钟后复测。若出现意识模糊、抽搐或无法进食，应立即呼叫急救。
+        </div>
+      </details>
+
+      <details class="reveal">
+        <summary>家用血糖仪准不准？多久测一次？</summary>
+        <div class="faq-body">
+          家用血糖仪用于日常趋势监测，规范操作下可作为参考，但不能完全替代医院的静脉血检测。测量前洗手擦干、试纸在有效期内、避免挤压手指。监测频率取决于治疗方案：使用胰岛素或血糖波动大者通常需要更频繁监测，具体频次请遵医嘱。
+        </div>
+      </details>
+
+      <details class="reveal">
+        <summary>糖尿病主食到底能不能吃？</summary>
+        <div class="faq-body">
+          可以吃，关键是总量和结构。建议主食定量、粗细搭配，避免精制糖和含糖饮料；进餐时先吃蔬菜和蛋白质，再吃主食，有助于减缓餐后血糖上升。具体份量需结合体重、活动量和血糖情况，由医生或营养师个体化制定。
+        </div>
+      </details>
+
+      <details class="reveal">
+        <summary>哪些情况需要尽快就医？</summary>
+        <div class="faq-body">
+          血糖明显升高且持续不降、反复低血糖、出现明显口渴多尿伴呕吐、呼吸深快、意识改变、足部溃疡或感染、视力突然下降等情况，都应及时就医。本网站内容不能替代急诊处理。
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 免责声明 -->
+<section id="disclaimer">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="tag">Disclaimer</div>
+      <h2 class="title">免责<span class="grad">声明</span></h2>
+      <p class="sub">请在使用本网站及智能体服务前仔细阅读。</p>
+    </div>
+
+    <div class="disclaimer reveal">
+      <h3>⚠️ 重要提示</h3>
+      <p><strong>1. 本网站及智能体仅用于糖尿病健康科普与管理辅助</strong>，不构成医疗诊断、治疗方案或处方建议，不能替代执业医师的面诊。</p>
+      <p><strong>2. 文中血糖参考范围为一般科普信息</strong>，个体控制目标需由医生根据年龄、病程、并发症、低血糖风险等因素个体化设定。</p>
+      <p><strong>3. 请勿依据本网站内容自行调整药物剂量或停药。</strong>任何用药变更，请在医生指导下进行。</p>
+      <p><strong>4. 如出现血糖明显异常、反复低血糖、意识改变、足部溃疡或感染等紧急情况，请立即就医或拨打急救电话。</strong></p>
+      <p><strong>5. 智能体回答可能存在理解偏差或信息滞后</strong>，涉及具体诊疗决策时，请以专业医疗机构意见为准。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 联系 -->
+<section id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="tag">Contact</div>
+      <h2 class="title">联系<span class="grad">与预约</span></h2>
+      <p class="sub">如需面诊或长期随访管理，可通过以下方式联系。以下信息为示例，请替换为你自己的真实联系方式。</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-item reveal">
+        <div class="ci">📞</div>
+        <div>
+          <b>预约电话</b>
+          <span>000-0000-0000</span>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="ci">✉️</div>
+        <div>
+          <b>邮箱</b>
+          <span>doctor@example.com</span>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="ci">📍</div>
+        <div>
+          <b>门诊地点</b>
+          <span>示例市示例区示例路 1 号 · 内分泌科门诊</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>李明远 · 糖尿病健康管理</b>
+  <div class="foot-links">
+    <a href="#home">首页</a>
+    <a href="#about">医生介绍</a>
+    <a href="#sci">科普</a>
+    <a href="#glucose">血糖管理</a>
+    <a href="#faq">常见问题</a>
+    <a href="#disclaimer">免责声明</a>
+  </div>
+  <p>本网站内容仅供健康科普参考，不能替代医生诊断与治疗。© <span id="year"></span> All rights reserved.</p>
+</footer>
+
+<!-- ======================================================
+     智能体嵌入位置
+     将千帆生成的嵌入代码，粘贴在下面这个 div 的上方
+     或者直接把代码粘贴在 </body> 标签的正上方
+     ====================================================== -->
+<div id="agent-embed-slot"></div>
+
+<script>
+/* 年份 */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* 导航滚动效果 */
+const header = document.getElementById('header');
+const navList = document.getElementById('navList');
+const burger = document.getElementById('burger');
+
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+burger.addEventListener('click', () => {
+  navList.classList.toggle('open');
+  burger.textContent = navList.classList.contains('open') ? '✕' : '☰';
+});
+
+navList.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    navList.classList.remove('open');
+    burger.textContent = '☰';
+  });
+});
+
+/* 滚动入场动画 */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 6) * 70 + 'ms';
+  io.observe(el);
+});
+
+/* 卡片光晕跟随鼠标 */
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
+
+/* 只允许一个 FAQ 展开 */
+document.querySelectorAll('details').forEach(d => {
+  d.addEventListener('toggle', () => {
+    if (d.open) {
+      document.querySelectorAll('details').forEach(o => {
+        if (o !== d) o.open = false;
+      });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
