@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>马思雨 · 独立游戏美术 / 技术美术</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <ul class="nav-list">
+      <li><a href="index.html" class="active">首页</a></li>
+      <li><a href="expertise.html">作品与技能</a></li>
+      <li><a href="schedule.html">合作档期</a></li>
+      <li><a href="research.html">学习笔记</a></li>
+      <li><a href="contact.html">联系方式</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section class="card profile-card">
+      <div class="profile-photo">
+        <img src="images/photo.jpg" alt="马思雨 照片">
+      </div>
+      <div class="profile-info">
+        <h1 class="profile-name">马思雨</h1>
+        <p class="profile-title">独立游戏美术 / 技术美术</p>
+        <p class="profile-dept">华中科技大学软件工程毕业 · 武汉</p>
+        <div class="intro">
+          <h2 class="section-title">个人简介</h2>
+          <p>马思雨，华中科技大学软件工程毕业，现居武汉，做独立游戏美术与技术美术。偏爱像素和手绘质感，关注角色、场景与 UI 在有限分辨率里的表达。最近在做《雾港来信》——一款雨夜港口题材的像素叙事小游戏，也在整理 shader 与工作流笔记。喜欢把设定、色彩和交互放在一起考虑，让画面不只好看，也能读得懂。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 马思雨 · 独立游戏美术 / 技术美术</p>
+  </footer>
+
+  <audio id="bgm" loop src="bgm.mp3"></audio>
+  <button id="musicBtn" class="music-btn" type="button" aria-label="播放/暂停背景音乐" title="播放/暂停背景音乐">♪</button>
+  <script>
+    var bgm = document.getElementById('bgm');
+    var musicBtn = document.getElementById('musicBtn');
+    var playing = false;
+    musicBtn.addEventListener('click', function () {
+      if (playing) {
+        bgm.pause();
+        musicBtn.classList.remove('playing');
+      } else {
+        var p = bgm.play();
+        if (p && p.catch) { p.catch(function () {}); }
+        musicBtn.classList.add('playing');
+      }
+      playing = !playing;
+    });
+  </script>
+</body>
+</html>

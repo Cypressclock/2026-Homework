@@ -1,0 +1,501 @@
+/* =========================================================
+   style.css — 马思雨 · 独立游戏美术 / 技术美术
+   纯 CSS，无外部依赖
+   ========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #1f262b;
+  --ink-soft: #2b343a;
+  --paper: #f4f1ea;
+  --card: #ffffff;
+  --text: #2b2b2b;
+  --muted: #6d6a63;
+  --accent: #2f6f6a;
+  --accent-dark: #24544f;
+  --accent-warm: #b8773c;
+  --border: #e4dfd4;
+  --soft: #fbf9f4;
+  --available: #e7f0ec;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Segoe UI", sans-serif;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 15% 5%, rgba(47, 111, 106, 0.06), transparent 38%),
+    radial-gradient(circle at 85% 0%, rgba(184, 119, 60, 0.05), transparent 34%);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.75;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 导航栏 ---------- */
+.navbar {
+  background-color: var(--ink);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid var(--accent-warm);
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.nav-list li {
+  flex: 1 1 120px;
+  text-align: center;
+}
+
+.nav-list a {
+  display: block;
+  padding: 1rem 0.5rem;
+  color: #e9e5dc;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.nav-list a:hover {
+  background-color: var(--ink-soft);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.nav-list a.active {
+  background-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ---------- 布局容器 ---------- */
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem 1rem 2.5rem;
+  flex: 1 0 auto;
+}
+
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 2px 18px rgba(40, 36, 28, 0.06);
+  padding: 2.2rem;
+}
+
+/* ---------- 标题（左侧竖线装饰） ---------- */
+.section-title {
+  font-family: "Songti SC", "Noto Serif SC", "SimSun", serif;
+  font-size: 1.55rem;
+  color: var(--ink);
+  border-left: 5px solid var(--accent);
+  padding-left: 0.85rem;
+  margin-bottom: 1.3rem;
+  line-height: 1.35;
+  letter-spacing: 2px;
+}
+
+.section-title.spaced {
+  margin-top: 2.2rem;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  color: var(--accent-dark);
+  margin: 1.8rem 0 0.8rem;
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--accent-warm);
+}
+
+.card p {
+  margin-bottom: 1rem;
+}
+
+/* ---------- 首页：照片 + 简介 ---------- */
+.profile-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.2rem;
+  align-items: flex-start;
+}
+
+.profile-photo {
+  flex: 0 0 auto;
+}
+
+.profile-photo img {
+  display: block;
+  width: 200px;
+  height: auto;
+  border-radius: 8px;
+  border: 6px solid #ffffff;
+  box-shadow: 0 6px 18px rgba(40, 36, 28, 0.16);
+  background-color: var(--soft);
+}
+
+.profile-info {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+
+.profile-name {
+  font-family: "Songti SC", "Noto Serif SC", "SimSun", serif;
+  font-size: 2.6rem;
+  color: var(--ink);
+  line-height: 1.15;
+  letter-spacing: 5px;
+  margin-bottom: 0.4rem;
+}
+
+.profile-title {
+  font-size: 1.2rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.profile-dept {
+  font-size: 0.98rem;
+  color: var(--muted);
+  margin-bottom: 1.4rem;
+}
+
+.intro p {
+  text-align: justify;
+}
+
+/* ---------- 技能树 ---------- */
+.skill-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.skill-list li {
+  position: relative;
+  padding-left: 1.1rem;
+  margin: 0;
+}
+
+.skill-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+.skill-list strong {
+  color: var(--ink);
+}
+
+/* ---------- 作品展示 ---------- */
+.project-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.project {
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.1rem 1.2rem;
+}
+
+.project h4 {
+  font-size: 1.08rem;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.project .project-meta {
+  font-size: 0.82rem;
+  color: var(--accent-warm);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.project p {
+  margin: 0;
+  color: #444444;
+}
+
+/* ---------- 展览与奖项 ---------- */
+.award-list {
+  list-style: none;
+  padding: 0;
+}
+
+.award-list li {
+  display: flex;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.award-list li:last-child {
+  border-bottom: none;
+}
+
+.award-list .year {
+  color: var(--accent-warm);
+  font-weight: 600;
+  min-width: 3.6em;
+}
+
+/* ---------- 合作档期 ---------- */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.4rem 0 0.4rem;
+}
+
+.info-card {
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+}
+
+.info-card .k {
+  font-size: 0.82rem;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+.info-card .v {
+  margin-top: 0.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- 合作类型表格 ---------- */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.6rem;
+}
+
+.schedule-table th,
+.schedule-table td {
+  border: 1px solid var(--border);
+  padding: 0.8rem 0.9rem;
+  text-align: left;
+}
+
+.schedule-table thead th {
+  background: var(--ink);
+  color: #f4f1ea;
+  font-weight: 600;
+}
+
+.schedule-table td.available {
+  background: var(--available);
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+.schedule-table td.na {
+  color: var(--muted);
+}
+
+.footnote {
+  margin-top: 1.2rem;
+  font-size: 0.93rem;
+  color: var(--muted);
+}
+
+/* ---------- 学习笔记 ---------- */
+.note-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.note {
+  background: var(--soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 0.9rem 1.1rem;
+}
+
+.note h4 {
+  font-size: 1.02rem;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+
+.note p {
+  margin: 0;
+  color: #444444;
+}
+
+/* ---------- 联系方式 ---------- */
+.card ul.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact-list li {
+  padding: 0.65rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.contact-list li:last-child {
+  border-bottom: none;
+}
+
+.contact-list .label {
+  display: inline-block;
+  min-width: 7em;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.contact-list a {
+  color: var(--accent);
+}
+
+/* ---------- 页脚 ---------- */
+.site-footer {
+  flex-shrink: 0;
+  text-align: center;
+  padding: 1.2rem 1rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  background: transparent;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- 音乐按钮 ---------- */
+.music-btn {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--ink);
+  color: #f4f1ea;
+  font-size: 1.55rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(31, 38, 43, 0.3);
+  z-index: 999;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.music-btn:hover {
+  background-color: var(--accent);
+  transform: scale(1.08);
+}
+
+.music-btn.playing {
+  animation: music-pulse 1.6s ease-out infinite;
+}
+
+@keyframes music-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(47, 111, 106, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(47, 111, 106, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(47, 111, 106, 0);
+  }
+}
+
+/* ---------- 移动端响应式 ---------- */
+@media (max-width: 768px) {
+  .container {
+    padding: 1.2rem 0.8rem 2rem;
+  }
+
+  .card {
+    padding: 1.3rem;
+  }
+
+  .nav-list a {
+    padding: 0.8rem 0.3rem;
+    font-size: 0.92rem;
+    letter-spacing: 0;
+  }
+
+  .profile-card {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .profile-photo img {
+    width: 160px;
+  }
+
+  .profile-info {
+    text-align: center;
+  }
+
+  .intro p {
+    text-align: left;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    font-size: 1.35rem;
+  }
+
+  .profile-name {
+    font-size: 2.1rem;
+  }
+}

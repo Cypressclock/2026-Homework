@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品与技能 - 马思雨</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <ul class="nav-list">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="expertise.html" class="active">作品与技能</a></li>
+      <li><a href="schedule.html">合作档期</a></li>
+      <li><a href="research.html">学习笔记</a></li>
+      <li><a href="contact.html">联系方式</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section class="card">
+      <h2 class="section-title">技能树</h2>
+      <ul class="skill-list">
+        <li><strong>像素绘制</strong>：Aseprite 为主，常做 32×32 / 64×64 的角色与场景。</li>
+        <li><strong>角色设计</strong>：从剪影、配色到动作拆解，先保证小尺寸下的可读性。</li>
+        <li><strong>场景概念</strong>：用分层、光影和留白控制信息量，让画面有呼吸感。</li>
+        <li><strong>Unity / Godot 基础</strong>：能独立搭场景、接 UI、做简单交互与过场。</li>
+        <li><strong>Shader 入门</strong>：写过溶解、描边、雪雾和信号灯闪烁等基础效果。</li>
+        <li><strong>美术协作</strong>：整理命名、切图与规范文档，方便程序接入。</li>
+      </ul>
+
+      <h2 class="section-title spaced">作品展示</h2>
+      <div class="project-list">
+        <article class="project">
+          <h4>《雾港来信》 <span class="project-meta">像素叙事冒险 · 2024–2025</span></h4>
+          <p>雨夜港口小镇，32×32 像素角色与场景，Aseprite 绘制，Unity 搭建对话、天气与灯光切换；负责美术、UI 与部分场景交互。</p>
+        </article>
+        <article class="project">
+          <h4>《纸上回声》 <span class="project-meta">手绘纸艺解谜 · 2024</span></h4>
+          <p>旧书页里的城市，Procreate 手绘分层，Godot 做视差与纸页翻动；负责场景概念、角色设定与视差装配。</p>
+        </article>
+        <article class="project">
+          <h4>《苔原信号》 <span class="project-meta">技术美术实验 · 2023</span></h4>
+          <p>极地信号站题材，低饱和像素配合 Godot 自定义 shader，做雪雾、呼吸灯与扫描线；负责 shader 与画面调校。</p>
+        </article>
+      </div>
+
+      <h3>展览与奖项</h3>
+      <ul class="award-list">
+        <li><span class="year">2025</span><span>独立游戏美术双年展 · 像素单元入选（《雾港来信》）</span></li>
+        <li><span class="year">2024</span><span>48h 游戏创作营 · 最佳视觉（《纸上回声》）</span></li>
+        <li><span class="year">2023</span><span>华中科技大学毕业设计展 · 优秀作品（《苔原信号》）</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 马思雨 · 独立游戏美术 / 技术美术</p>
+  </footer>
+
+  <audio id="bgm" loop src="bgm.mp3"></audio>
+  <button id="musicBtn" class="music-btn" type="button" aria-label="播放/暂停背景音乐" title="播放/暂停背景音乐">♪</button>
+  <script>
+    var bgm = document.getElementById('bgm');
+    var musicBtn = document.getElementById('musicBtn');
+    var playing = false;
+    musicBtn.addEventListener('click', function () {
+      if (playing) {
+        bgm.pause();
+        musicBtn.classList.remove('playing');
+      } else {
+        var p = bgm.play();
+        if (p && p.catch) { p.catch(function () {}); }
+        musicBtn.classList.add('playing');
+      }
+      playing = !playing;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>合作档期 - 马思雨</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <ul class="nav-list">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="expertise.html">作品与技能</a></li>
+      <li><a href="schedule.html" class="active">合作档期</a></li>
+      <li><a href="research.html">学习笔记</a></li>
+      <li><a href="contact.html">联系方式</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section class="card">
+      <h2 class="section-title">合作档期</h2>
+      <p>目前以独立项目为主，周末与假期可接小型美术外包，也欢迎 game jam 和同人项目。邮件一般 1–2 天内回复；涉及排期和需求范围，建议先发一页简要说明，我会根据画面量和交付时间给出报价。如果当期排满，也会告诉你最近的可合作时段。</p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="k">响应时间</div>
+          <div class="v">1–2 天</div>
+        </div>
+        <div class="info-card">
+          <div class="k">当前档期</div>
+          <div class="v">周末与假期</div>
+        </div>
+        <div class="info-card">
+          <div class="k">合作方式</div>
+          <div class="v">邮件 / GitHub</div>
+        </div>
+      </div>
+
+      <h3>合作类型</h3>
+      <div class="table-wrap">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>类型</th>
+              <th>是否可接</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>小型美术外包</td>
+              <td class="available">可接</td>
+              <td>角色、场景、UI；周末与假期</td>
+            </tr>
+            <tr>
+              <td>Game Jam</td>
+              <td class="available">可接</td>
+              <td>48h–1 周，可随时聊</td>
+            </tr>
+            <tr>
+              <td>同人项目</td>
+              <td class="available">可接</td>
+              <td>视题材与排期</td>
+            </tr>
+            <tr>
+              <td>长期全职</td>
+              <td class="na">暂不</td>
+              <td>目前以独立项目为主</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="footnote">注：具体时间、范围与报价以沟通确认为准。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 马思雨 · 独立游戏美术 / 技术美术</p>
+  </footer>
+
+  <audio id="bgm" loop src="bgm.mp3"></audio>
+  <button id="musicBtn" class="music-btn" type="button" aria-label="播放/暂停背景音乐" title="播放/暂停背景音乐">♪</button>
+  <script>
+    var bgm = document.getElementById('bgm');
+    var musicBtn = document.getElementById('musicBtn');
+    var playing = false;
+    musicBtn.addEventListener('click', function () {
+      if (playing) {
+        bgm.pause();
+        musicBtn.classList.remove('playing');
+      } else {
+        var p = bgm.play();
+        if (p && p.catch) { p.catch(function () {}); }
+        musicBtn.classList.add('playing');
+      }
+      playing = !playing;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>联系方式 - 马思雨</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <ul class="nav-list">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="expertise.html">作品与技能</a></li>
+      <li><a href="schedule.html">合作档期</a></li>
+      <li><a href="research.html">学习笔记</a></li>
+      <li><a href="contact.html" class="active">联系方式</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section class="card">
+      <h2 class="section-title">联系方式</h2>
+
+      <ul class="contact-list">
+        <li><span class="label">姓名</span>马思雨</li>
+        <li><span class="label">专业与方向</span>软件工程 / 独立游戏美术 · 技术美术</li>
+        <li><span class="label">所在城市</span>武汉</li>
+        <li><span class="label">电子邮箱</span><a href="mailto:3185917002@qq.com">3185917002@qq.com</a></li>
+        <li><span class="label">GitHub</span><a href="https://github.com/Cypressclock" target="_blank" rel="noopener">github.com/Cypressclock</a></li>
+        <li><span class="label">可合作说明</span>周末与假期可接小型美术外包；game jam 与同人项目也欢迎，邮件通常 1–2 天内回复。</li>
+      </ul>
+
+      <p class="footnote">合作意向请附上项目简介、参考图与期望时间，方便我判断排期。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 马思雨 · 独立游戏美术 / 技术美术</p>
+  </footer>
+
+  <audio id="bgm" loop src="bgm.mp3"></audio>
+  <button id="musicBtn" class="music-btn" type="button" aria-label="播放/暂停背景音乐" title="播放/暂停背景音乐">♪</button>
+  <script>
+    var bgm = document.getElementById('bgm');
+    var musicBtn = document.getElementById('musicBtn');
+    var playing = false;
+    musicBtn.addEventListener('click', function () {
+      if (playing) {
+        bgm.pause();
+        musicBtn.classList.remove('playing');
+      } else {
+        var p = bgm.play();
+        if (p && p.catch) { p.catch(function () {}); }
+        musicBtn.classList.add('playing');
+      }
+      playing = !playing;
+    });
+  </script>
+</body>
+</html>

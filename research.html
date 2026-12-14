@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学习笔记 - 马思雨</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <ul class="nav-list">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="expertise.html">作品与技能</a></li>
+      <li><a href="schedule.html">合作档期</a></li>
+      <li><a href="research.html" class="active">学习笔记</a></li>
+      <li><a href="contact.html">联系方式</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section class="card">
+      <h2 class="section-title">学习笔记</h2>
+      <p>最近在补美术和技术之间的连接，边做项目边整理笔记。下面几条是正在推进的方向，尽量让每一条都能落到具体的工作流里。</p>
+
+      <div class="note-list">
+        <article class="note">
+          <h4>像素美术工作流</h4>
+          <p>在整理从草图、色板、动画到切图的固定流程，最早是在《雾港来信》里被返工逼出来的；目的是让协作时交接更清楚。</p>
+        </article>
+        <article class="note">
+          <h4>色彩与光影</h4>
+          <p>在《雾港来信》的雨夜场景里用有限色板练习昼夜、雨雾和灯光变化，想让场景在低分辨率下也能保住情绪和层次。</p>
+        </article>
+        <article class="note">
+          <h4>游戏 UI 的可读性</h4>
+          <p>在对话和背包界面上测试不同字号、对比度和图标密度，目标是让玩家在小屏幕上也能快速读到关键信息。</p>
+        </article>
+        <article class="note">
+          <h4>技术美术工具链</h4>
+          <p>用 Godot 和 Unity 写一些导入、切图、批量命名的小工具，减少重复劳动，把时间留给画面。</p>
+        </article>
+        <article class="note">
+          <h4>Shader 入门</h4>
+          <p>从《苔原信号》的溶解、描边做到雪雾和信号灯闪烁，想弄明白每个参数为什么这样影响画面。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 马思雨 · 独立游戏美术 / 技术美术</p>
+  </footer>
+
+  <audio id="bgm" loop src="bgm.mp3"></audio>
+  <button id="musicBtn" class="music-btn" type="button" aria-label="播放/暂停背景音乐" title="播放/暂停背景音乐">♪</button>
+  <script>
+    var bgm = document.getElementById('bgm');
+    var musicBtn = document.getElementById('musicBtn');
+    var playing = false;
+    musicBtn.addEventListener('click', function () {
+      if (playing) {
+        bgm.pause();
+        musicBtn.classList.remove('playing');
+      } else {
+        var p = bgm.play();
+        if (p && p.catch) { p.catch(function () {}); }
+        musicBtn.classList.add('playing');
+      }
+      playing = !playing;
+    });
+  </script>
+</body>
+</html>
